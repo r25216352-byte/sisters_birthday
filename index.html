@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Sisters 🤍 | From Faisy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+body{
+  background: linear-gradient(135deg, #ffe6f1, #fff0f8);
+  color:#222;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* Hearts Rain */
+.hearts{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:#ff4d6d;
+  transform:rotate(45deg);
+  animation:fall 6s linear infinite;
+  opacity:0;
+}
+.heart:before,.heart:after{
+  content:"";
+  position:absolute;
+  width:14px;height:14px;
+  background:#ff4d6d;
+  border-radius:50%;
+}
+.heart:before{top:-7px;left:0;}
+.heart:after{left:7px;top:0;}
+
+@keyframes fall{
+  0%{opacity:0;transform:translateY(-20px) rotate(45deg);}
+  20%{opacity:1;}
+  100%{opacity:0;transform:translateY(110vh) rotate(45deg);}
+}
+
+/* Screens */
+.screen{
+  display:none;
+  height:100vh;
+  width:100vw;
+  position:relative;
+  z-index:2;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex;}
+
+.glow{
+  text-shadow:0 0 10px #ff7fae,0 0 20px #ff7fae;
+}
+
+.fade{animation:fade 1.5s forwards;}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;}
+}
+
+.btn{
+  margin-top:25px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff5ea0,#ff9bd6);
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,95,160,0.6);
+}
+
+input{
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+  outline:none;
+  margin-top:20px;
+  width:90%;
+  max-width:320px;
+}
+
+/* Envelope */
+.envelope{
+  width:220px;
+  height:140px;
+  background:#a36b3b;
+  border-radius:6px;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 0 20px rgba(163,107,59,0.35);
+}
+.envelope:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  background:#c58b4f;
+}
+
+.letter{
+  display:none;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  max-width:520px;
+  margin-top:25px;
+  line-height:1.7;
+}
+
+/* Gift */
+.gift{
+  width:170px;
+  height:170px;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,154,158,0.7);
+  position:relative;
+  transition:transform 0.4s ease;
+}
+.gift.open{transform:scale(1.05);}
+
+.gift:before,.gift:after{
+  content:"";
+  position:absolute;
+  background:#fff;
+}
+.gift:before{width:100%;height:18px;top:50%;transform:translateY(-50%);}
+.gift:after{height:100%;width:18px;left:50%;transform:translateX(-50%);}
+
+.tag{
+  position:absolute;
+  top:-40px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#fff;
+  color:#ff3b7a;
+  padding:6px 12px;
+  border-radius:12px;
+  font-weight:700;
+}
+
+/* Memories */
+.memories{
+  display:none;
+  margin-top:20px;
+  background:rgba(255,255,255,0.85);
+  padding:15px;
+  border-radius:18px;
+}
+
+/* 🔒 FIXED SMALL SQUARE FRAME */
+.memory-frame{
+  width:220px;
+  height:220px;
+  margin:0 auto;
+  border-radius:16px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.memory-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.carouselControls{
+  margin-top:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+.carouselControls button{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ff5ea0,#ff9bd6);
+  color:#fff;
+}
+
+.muteBtn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:3;
+  border:none;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.85);
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<button class="muteBtn" onclick="toggleMusic()">🔊 Music</button>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- Screen 0 -->
+<div class="screen active" id="s0">
+  <h2 class="glow fade">For My Sisters 🤍</h2>
+  <p class="fade">Ayesha • Maryam • Saba</p>
+  <input type="password" id="pass" placeholder="Enter your name">
+  <button class="btn" onclick="unlock()">Unlock 🎂</button>
+</div>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+  <h2 class="glow fade">
+    Behnain sirf rishta nahi hoti,<br>
+    Allah ki rehmat hoti hain.
+  </h2>
+  <button class="btn" onclick="next(1)">Begin</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+  <h2 class="fade">Happy Birthday 🎉</h2>
+  <p class="fade">
+    Ayesha, Maryam aur Saba —<br>
+    tum teenon meri zindagi ki<br>
+    sab se khoobsurat blessing ho 🤍
+  </p>
+  <button class="btn" onclick="next(2)">Open the Letter</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="s3">
+  <div class="envelope" onclick="openLetter()"></div>
+  <small>Tap the envelope 🤍</small>
+
+  <div class="letter fade" id="letter">
+    <p>
+      Meri pyari behnon,<br><br>
+      Allah tum teenon ko hamesha
+      khush, mehfooz aur kamyab rakhe 🤍
+    </p>
+    <button class="btn" onclick="next(3)">Reveal the Gift</button>
+  </div>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="s4">
+  <div class="gift" id="gift" onclick="openGift()">
+    <div class="tag">MEMORIES</div>
+  </div>
+  <small>Tap the gift ✨</small>
+
+  <div class="memories" id="memories">
+    <div class="memory-frame">
+      <img id="memImg" src="pic1.jpeg">
+    </div>
+    <div class="carouselControls">
+      <button onclick="prevPic()">⟵ Prev</button>
+      <button onclick="nextPic()">Next ⟶</button>
+    </div>
+    <button class="btn" onclick="next(4)">Final</button>
+  </div>
+</div>
+
+<!-- Final -->
+<div class="screen" id="s5">
+  <h2 class="glow fade">Happy Birthday 🎂</h2>
+  <p class="fade">Always your brother,<br><strong>Faisy</strong></p>
+</div>
+
+<script>
+/* Hearts */
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  document.getElementById("hearts").appendChild(h);
+}
+
+/* Music */
+function toggleMusic(){
+  let m=document.getElementById("bgMusic");
+  m.paused ? m.play() : m.pause();
+}
+
+/* Password */
+function unlock(){
+  let p=document.getElementById("pass").value.toLowerCase();
+  if(p==="ayesha"||p==="maryam"||p==="saba"){
+    document.getElementById("bgMusic").play();
+    next(0);
+  }else{
+    alert("Only for my sisters 🤍");
+  }
+}
+
+function next(n){
+  document.getElementById("s"+n).classList.remove("active");
+  document.getElementById("s"+(n+1)).classList.add("active");
+}
+
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+
+/* Memories */
+let pics=["pic1.jpeg","pic2.jpeg","pic3.jpeg"];
+let c=0;
+function nextPic(){c=(c+1)%pics.length;memImg.src=pics[c];}
+function prevPic(){c=(c-1+pics.length)%pics.length;memImg.src=pics[c];}
+
+function openGift(){
+  gift.classList.add("open");
+  memories.style.display="block";
+}
+</script>
+
+</body>
+</html>
